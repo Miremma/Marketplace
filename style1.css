@@ -1,0 +1,129 @@
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0f172a,#1e293b);
+}
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 50px;
+background:white;
+}
+
+.logo{
+font-weight:bold;
+text-decoration:none;
+color:#2563eb;
+font-size:20px;
+}
+
+.search-bar input{
+padding:10px 20px;
+border-radius:25px;
+border:1px solid #ccc;
+}
+
+.header-icons a{
+margin-left:15px;
+font-size:20px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.header-icons a:hover{
+transform:scale(1.2);
+}
+
+.add-btn{
+background:#f97316;
+color:white;
+padding:8px 14px;
+border-radius:50%;
+}
+
+.categories{
+display:flex;
+justify-content:center;
+gap:15px;
+padding:20px;
+background:#1e293b;
+}
+
+.categories a{
+color:white;
+background:#2563eb;
+padding:8px 15px;
+border-radius:20px;
+text-decoration:none;
+transition:0.3s;
+}
+
+.categories a:hover{
+background:#f97316;
+}
+
+.main-container{
+display:flex;
+padding:40px;
+gap:30px;
+}
+
+.sidebar{
+width:250px;
+background:white;
+padding:20px;
+border-radius:15px;
+}
+
+.sidebar input,
+.sidebar select{
+width:100%;
+margin-bottom:10px;
+padding:8px;
+}
+
+.sidebar button{
+width:100%;
+padding:10px;
+background:#2563eb;
+color:white;
+border:none;
+border-radius:10px;
+}
+
+.annonces{
+flex:1;
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+}
+
+.card-content{
+padding:15px;
+}
+
+.price{
+color:#f97316;
+font-weight:bold;
+font-size:18px;
+}

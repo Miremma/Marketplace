@@ -1,0 +1,127 @@
+
+.msg-moi, .msg-lui {
+    max-width: 60%;
+    padding: 10px 14px;
+    margin: 8px 0;
+    border-radius: 16px;
+    font-size: 14px;
+}
+
+.msg-moi {
+    background: #2563eb;
+    color: white;
+    margin-left: auto;   /* droite */
+    text-align: right;
+}
+
+.msg-lui {
+    background: #e5e7eb;
+    color: #111827;
+    margin-right: auto;  /* gauche */
+}
+
+.msg-moi em, .msg-lui em {
+    display: block;
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.supprimer {
+    font-size: 11px;
+    color: #ef4444;
+    margin-left: 8px;
+    text-decoration: none;
+
+}
+.supprimer:hover {
+    text-decoration: underline;
+}
+
+.messages-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.messages-form button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    background: #2563eb;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.messages-form textarea {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+}
+
+/* ===== Fond général ===== */
+body {
+    background-color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* ===== Conteneur des messages ===== */
+.messages {
+    max-width: 800px;
+    margin: 20px auto;
+    padding: 10px;
+}
+
+/* ===== Messages communs ===== */
+.messages p {
+    margin: 8px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    max-width: 70%;
+    word-wrap: break-word;
+    font-size: 14px;
+}
+
+
+/* ===== Zone d’envoi ===== */
+.zone-envoie {
+    max-width: 800px;
+    margin: 10px auto 30px;
+    padding: 10px;
+    background-color: #ffffff;
+    border-top: 1px solid #ddd;
+}
+
+/* ===== Textarea ===== */
+.zone-envoie textarea {
+    width: 100%;
+    height: 70px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    resize: none;
+    font-size: 14px;
+}
+
+/* ===== Bouton envoyer ===== */
+.zone-envoie input[type="submit"] {
+    margin-top: 8px;
+    float: right;
+    padding: 8px 18px;
+    background-color: #2563eb;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===== Bouton envoyer hover ===== */
+.zone-envoie input[type="submit"]:hover {
+    background-color: #1d4ed8;
+}
+

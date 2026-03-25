@@ -1,0 +1,67 @@
+
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #fff5f5; /* Fond rouge très léger */
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 450px;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(231, 76, 60, 0.2); /* Ombre rouge */
+        text-align: center;
+        border: 2px solid #fab1a0;
+    }
+
+    h1 {
+        color: #e74c3c; /* Titre rouge */
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .warning-box {
+        background-color: #fdf2f2;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 25px;
+    }
+
+    .annonce-titre {
+        font-size: 20px;
+        font-weight: bold;
+        color: #333;
+        margin: 10px 0;
+    }
+
+    .btn-red {
+        background-color: #e74c3c;
+        color: white;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        font-weight: bold;
+        width: 100%;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.3s;
+    }
+
+    .btn-red:hover {
+        background-color: #c0392b;
+        transform: scale(1.02);
+    }
+
+    .btn-cancel {
+        display: block;
+        margin-top: 15px;
+        color: #34495e;
+        text-decoration: none;
+        font-weight: 500;
+    }

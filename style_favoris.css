@@ -1,0 +1,348 @@
+/* ============================================================
+   style_favoris.css — Styles pour la page Mes Favoris
+   Séparé du PHP pour respecter le principe de séparation
+   entre la structure (HTML/PHP) et la mise en forme (CSS)
+   ============================================================ */
+
+
+/* ============================================================
+   1. RESET ET BASE
+   On repart de zéro pour éviter les différences entre navigateurs
+   ============================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Le padding ne dépasse plus la taille définie */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5; /* Fond gris très clair */
+    color: #333;               /* Texte gris foncé (meilleur que le noir pur) */
+    min-height: 100vh;
+}
+
+
+/* ============================================================
+   2. BARRE DE NAVIGATION
+   ============================================================ */
+
+.navbar {
+    background-color: #2c3e50;  /* Bleu foncé */
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between; /* Logo à gauche, liens à droite */
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.nav-logo {
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px; /* Espace entre les liens */
+}
+
+.nav-links a {
+    color: #bdc3c7;         /* Gris clair */
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s; /* Animation douce au survol */
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #e74c3c;         /* Rouge au survol ou lien actif */
+}
+
+
+/* ============================================================
+   3. CONTENEUR PRINCIPAL
+   Centré avec une largeur maximale pour ne pas s'étaler 
+   sur de très grands écrans
+   ============================================================ */
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;  /* Centré horizontalement, 40px de marge en haut/bas */
+    padding: 0 20px;
+}
+
+
+/* ============================================================
+   4. TITRE DE LA PAGE
+   ============================================================ */
+
+.page-titre {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+    border-left: 5px solid #e74c3c; /* Barre rouge à gauche du titre */
+    padding-left: 15px;
+}
+
+
+/* ============================================================
+   5. MESSAGE DE CONFIRMATION (succès/info)
+   Affiché après une action (ajout, suppression d'un favori)
+   ============================================================ */
+
+.message-info {
+    background-color: #d5f5e3;  /* Vert très clair */
+    color: #1e8449;              /* Vert foncé pour le texte */
+    border: 1px solid #a9dfbf;
+    border-radius: 8px;
+    padding: 12px 20px;
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   6. PAGE VIDE (aucun favori)
+   ============================================================ */
+
+.favoris-vide {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.favoris-vide p {
+    font-size: 1.2rem;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+
+/* ============================================================
+   7. BOUTONS GÉNÉRAUX
+   ============================================================ */
+
+/* Bouton principal (bleu) */
+.btn-principal {
+    display: inline-block;
+    background-color: #2980b9;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-principal:hover {
+    background-color: #2471a3;
+}
+
+
+/* ============================================================
+   8. COMPTEUR DE FAVORIS
+   ============================================================ */
+
+.compteur {
+    font-size: 0.95rem;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+
+/* ============================================================
+   9. GRILLE DES CARTES
+   On utilise CSS Grid pour afficher les cartes en colonnes
+   ============================================================ */
+
+.grille-favoris {
+    display: grid;
+
+    /* 
+       repeat(auto-fill, minmax(300px, 1fr)) signifie :
+       - Crée autant de colonnes que possible
+       - Chaque colonne fait au minimum 300px, au maximum 1 fraction de l'espace
+       → Responsive automatique sans media query !
+    */
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+
+    gap: 25px; /* Espace entre les cartes */
+}
+
+
+/* ============================================================
+   10. CARTE FAVORI
+   Chaque annonce est affichée dans une carte
+   ============================================================ */
+
+.carte-favori {
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;           /* Cache ce qui dépasse (l'image) */
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;     /* Empilement vertical des éléments */
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Légère élévation au survol de la carte */
+.carte-favori:hover {
+    transform: translateY(-5px);       /* Monte de 5px */
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+
+/* ---- Image de la carte ---- */
+.carte-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    background-color: #ecf0f1; /* Gris clair si pas d'image */
+}
+
+.carte-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* L'image couvre toute la zone sans se déformer */
+}
+
+/* Placeholder quand il n'y a pas d'image */
+.image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    color: #aaa;
+}
+
+
+/* ---- Contenu texte de la carte ---- */
+.carte-contenu {
+    padding: 18px;
+    flex: 1; /* Prend tout l'espace disponible pour pousser les boutons en bas */
+}
+
+/* Badge catégorie */
+.badge-categorie {
+    display: inline-block;
+    background-color: #eaf4fb;
+    color: #2980b9;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+/* Titre de l'annonce */
+.carte-titre {
+    font-size: 1.15rem;
+    color: #2c3e50;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+/* Description courte */
+.carte-description {
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+/* Prix mis en évidence */
+.carte-prix {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #e74c3c; /* Rouge pour le prix, attire l'œil */
+    margin-bottom: 6px;
+}
+
+/* Date d'ajout en favori */
+.carte-date {
+    font-size: 0.8rem;
+    color: #aaa;
+    font-style: italic;
+}
+
+
+/* ---- Zone des boutons d'action ---- */
+.carte-actions {
+    display: flex;
+    gap: 10px;
+    padding: 15px 18px;
+    border-top: 1px solid #f0f0f0; /* Ligne séparatrice */
+    background-color: #fafafa;
+}
+
+/* Bouton "Voir l'annonce" */
+.btn-voir {
+    flex: 1; /* Prend autant d'espace disponible que possible */
+    text-align: center;
+    padding: 10px;
+    background-color: #2980b9;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-voir:hover {
+    background-color: #2471a3;
+}
+
+/* Bouton "Retirer" */
+.btn-retirer {
+    flex: 1;
+    text-align: center;
+    padding: 10px;
+    background-color: #fdecea;  /* Rouge très clair */
+    color: #e74c3c;              /* Rouge pour le texte */
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid #f5b7b1;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-retirer:hover {
+    background-color: #e74c3c;
+    color: white;
+}
+
+
+/* ============================================================
+   11. RESPONSIVE — ADAPTATION AUX PETITS ÉCRANS
+   Sur mobile, on simplifie l'affichage
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    /* La navbar se met en colonne sur petit écran */
+    .navbar {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    /* Le titre de la page est plus petit */
+    .page-titre {
+        font-size: 1.5rem;
+    }
+
+    /* Les boutons d'action s'empilent verticalement */
+    .carte-actions {
+        flex-direction: column;
+    }
+}
